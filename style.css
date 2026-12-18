@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Akt:wght@100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 0;
+    
+}
+/*barre de navigation*/
+nav {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   padding:20px;
+   background-color: #fffbfb;
+   position: sticky;
+   top: 0;
+}
+nav h1 {
+  font-size: 20px;   
+}
+nav .onglets {
+  display: flex;
+  flex-wrap: wrap;
+}
+nav .onglets p {
+  font-size: 17px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+nav .onglets input { 
+    margin: 8px 20px;
+    padding: 20px;
+    border-radius: 30px;
+    border:none;
+    outline: none;
+    background-color: #ecdfdf;
+}
+/*fin de la barre de navigation*/
+/*headeer*/
+header {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+}
+header h1 {
+    font-size: 50px;
+    max-width: 500px;
+    text-align: center;
+}
+header button {
+      padding: 15px 20px;
+      font-size: 20px;
+      border:none;
+      border-radius: 5px;
+      outline: none;
+      cursor: pointer;
+      background-color: #ecdfdf;
+}
+
+/*fin du header*/
+
+
+/* ACCUEIL */
+
+.accueil {
+    min-height: 500px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 60px 20px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(25, 58, 46, 0.8),
+            rgba(9, 18, 15, 0.8)
+        ),
+        url('accueil.jpg');
+
+    background-size: cover;
+    background-position: center;
+
+    border-radius: 0 0 30px 30px;
+}
+
+.accueil-contenu {
+    max-width: 700px;
+}
+
+.accueil h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.accueil p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.bouton-accueil {
+    display: inline-block;
+
+    padding: 15px 30px;
+
+    background: #ffffff;
+    color: #111;
+
+    text-decoration: none;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.bouton-accueil:hover {
+    transform: scale(1.05);
+}
+
+
+
+
+
+/*section principale*/
+.main {
+    margin: 20px;
+    margin-top: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/*toutes les cartes*/
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+
+   
+    
+}
+
+.cards .card {
+   margin-right: 20px;
+   cursor: pointer;
+   
+   
+}
+.cards .card img {
+   width: 250px;
+   height: 250px;
+}
+.cards .card .card-header {
+     display:flex;
+     flex-wrap: wrap;
+     justify-content:space-between;
+}
+.cards .card .card-body p {
+    margin-top: -10px;
+}
+/*fin de toutes les cartes*/
+/*video de presentation*/
+.main .video {
+    margin-top: 80px;
+    width: 90%;
+}
+
+.main .video iframe {
+    width: 100%;
+    height: 500px;
+    border: none;
+    border-radius: 10px;
+ 
+}
+
+/*fin de la video*/
+/*fin de section principale*/
+/*footer*/
+footer {
+    margin-top: 100px;
+    background-color: #000000;
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 30px;
+}
+
+footer .social-media {
+    display: flex;
+    
+}
+footer .social-media p {
+    margin-right: 15px;
+    border: 1px solid #ffffff;
+    border-radius: 100%;
+    padding: 5px;
+    text-align: center;
+    width: 20px;
+    cursor: pointer;
+}
+
+
+/* BOUTON AJOUTER AU PANIER */
+
+.add-cart {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    background-color: #000000;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.add-cart:hover {
+    opacity: 0.8;
+}
+
+
+/* BLOC PANIER */
+
+#mon-panier {
+    display: none;
+
+    position: fixed;
+
+    top: 90px;
+    right: 20px;
+
+    width: 300px;
+
+    background-color: white;
+
+    padding: 20px;
+
+    border-radius: 15px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+
+    z-index: 1000;
+}
+
+#mon-panier h2 {
+    margin-top: 0;
+}
+
+#produits-panier {
+    margin: 20px 0;
+}
+
+#total-panier {
+    font-weight: bold;
+
+    border-top: 1px solid #ddd;
+
+    padding-top: 15px;
+}
+
+
+/* FORMULAIRE DE COMMANDE */
+
+#formulaire-commande {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    width: 350px;
+    max-width: 90%;
+    
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    
+    z-index: 2000;
+}
+
+#formulaire-commande h2 {
+    margin-top: 0;
+}
+
+#form-commande {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#form-commande input {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+#form-commande button {
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: black;
+    color: white;
+    cursor: pointer;
+}
+
+
+#fermer-formulaire {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    border: none;
+    background: none;
+
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 640px) {
+  nav .onglets .link,.onglets p, nav h1{
+    display: none;
+    
+  }
+  .cards .card {
+   margin-left: 10px;
+  }
+  .cards .card img {
+    width: 60%;
+  }
+}
+
+
+/* PANIER SUR TELEPHONE */
+
+@media screen and (max-width: 640px) {
+    #mon-panier {
+        top: 80px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-height: 70vh;
+        overflow-y: auto;
+    }
+}

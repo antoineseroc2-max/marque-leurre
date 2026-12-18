@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>site e comerce a partir de 0</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barre de navigation--->
+    <nav>
+        <h1> e-commerce</h1>
+        <div class="onglets">
+            <p class="link">leurres souples</p>
+            <p class="link">minnow</p>
+            <p class="link">boulettes</p>
+            
+            <form>
+                <input type=search placeholder="Rechercher">
+            </form>
+            <p><i class="fas fa-heart"></i></p>
+            <p><i class="fas fa-shopping-cart"></i></p>
+
+        </div>
+      
+    </nav>
+
+
+    <!-- BLOC PANIER -->
+
+<!-- PANIER -->
+
+<div id="mon-panier">
+
+    <h2>🛒 Mon panier</h2>
+
+    <div id="produits-panier">
+        <p>Votre panier est vide.</p>
+    </div>
+
+    <div id="total-panier">
+        Total : <span id="prix-total">0</span> €
+    </div>
+
+    <button id="commander">
+        Passer la commande
+    </button>
+
+</div>
+
+<!-- FIN DU PANIER -->
+
+
+<!-- FORMULAIRE DE COMMANDE -->
+
+<div id="formulaire-commande">
+
+    <h2>📦 Informations de livraison</h2>
+    <button type="button" id="fermer-formulaire">✕</button>
+
+    <form id="form-commande" action="https://formspree.io/f/maenaqad" method="POST">
+
+       <input type="text" id="nom" name="nom" placeholder="Nom" required>
+
+<input type="text" id="prenom" name="prenom" placeholder="Prénom" required>
+
+<input type="email" id="email" name="email" placeholder="Email" required>
+
+<input type="tel" id="telephone" name="telephone" placeholder="Téléphone" required>
+
+<input type="text" id="adresse" name="adresse" placeholder="Adresse" required>
+
+<input type="text" id="ville" name="ville" placeholder="Ville" required>
+
+<input type="text" id="code-postal" name="code-postal" placeholder="Code postal" required>
+
+        <button type="submit">
+            Continuer
+        </button>
+
+    </form>
+
+</div>
+
+<!-- FIN DU FORMULAIRE -->
+
+
+    <!-- fin de la barre de navigation-->
+
+
+    
+<!-- ACCUEIL -->
+<section class="accueil">
+
+    <div class="accueil-contenu">
+
+        <h1>Bienvenue sur Fishtora</h1>
+
+        <p>
+            Découvrez notre sélection de leurres et accessoires
+            spécialement conçus pour la pêche en mer.
+        </p>
+
+        <a href="#produits" class="bouton-accueil">
+            Découvrir nos produits
+        </a>
+
+    </div>
+
+</section>
+<!-- FIN ACCUEIL -->
+
+
+  
+        
+    <!--header-->
+   
+    <!--section PRINCIPALE-->
+     <section class="main">
+        <!--toutes les cartes-->
+        <div class="cards">
+            <div class="card">
+                <img src="popper.jpg" alt="popper">
+                <div class="card-header">
+                    <h4 class="tittle">leurre 1 minw</h4>
+                    <h4 class="price">8€</h4>
+                   
+                </div>
+                <div class="card-body">
+                    <p>leurre de fond 40g</p>
+                </div>
+<button class="add-cart">Ajouter au panier</button>
+
+            </div>
+            
+             <div class="card">
+                <img src="minnow.JPG" alt="Produit 1">
+                <div class="card-header">
+                    <h4 class="tittle">popper mister</h4>
+                    <h4 class="price">12€</h4>
+                   
+                </div>
+                <div class="card-body">
+                    <p>leurre de surface de peche en mer</p>
+                </div>
+<button class="add-cart">Ajouter au panier</button>
+            </div>
+
+
+            <div class="card">
+                <img src="bouillettes.jpg" alt="Produit 1">
+                <div class="card-header">
+                    <h4 class="tittle">lots de 20 hameçons </h4>
+                    <h4 class="price">22€</h4>
+                   
+                </div>
+                <div class="card-body">
+                    <p>lots de 20 hameçons </p>
+                </div>
+<button class="add-cart">Ajouter au panier</button>
+            </div>
+
+             
+
+
+
+        </div>
+        <!--fin de toutes les cartes-->
+<!--video de presentation-->
+         <div class="video">
+    <iframe src="https://www.youtube.com/embed/OyBBef4kxBc" allowfullscreen></iframe>
+  </div>
+  <!--fin de la video-->
+    </section>
+<!--fin de section PRINCIPALE-->
+
+<!--pied de page-->
+<footer>
+    <p>© 2024 contactez nous au .</p>
+    <div class="social-media">
+        <p><i class="fab fa-facebook-f"></i></p>
+        <p><i class="fab fa-twitter"></i></p>
+        <p><i class="fab fa-instagram"></i></p>
+    </div>
+</footer>
+<!--fin du pied de page-->
+    
+
+
+
+
+<script>
+
+let panier = [];
+
+const boutons = document.querySelectorAll(".add-cart");
+
+const panierElement = document.querySelector("#mon-panier");
+
+const produitsPanier = document.querySelector("#produits-panier");
+
+const prixTotal = document.querySelector("#prix-total");
+
+const iconePanier = document.querySelector(".fa-shopping-cart");
+
+
+// OUVRIR / FERMER LE PANIER
+
+iconePanier.addEventListener("click", function() {
+
+    if (panierElement.style.display === "block") {
+        panierElement.style.display = "none";
+    } else {
+        panierElement.style.display = "block";
+    }
+
+});
+
+
+// AJOUTER UN PRODUIT
+
+boutons.forEach(function(bouton) {
+
+    bouton.addEventListener("click", function() {
+
+        const carte = bouton.parentElement;
+
+        const nom = carte.querySelector(".tittle").textContent;
+
+        const prixTexte = carte.querySelector(".price").textContent;
+
+        const prix = parseFloat(
+            prixTexte.replace("€", "")
+        );
+
+
+        // Vérifier si le produit existe déjà
+
+        const produitExiste = panier.find(function(produit) {
+            return produit.nom === nom;
+        });
+
+
+        if (produitExiste) {
+
+            produitExiste.quantite++;
+
+        } else {
+
+            panier.push({
+                nom: nom,
+                prix: prix,
+                quantite: 1
+            });
+
+        }
+
+
+        afficherPanier();
+
+        panierElement.style.display = "block";
+
+    });
+
+});
+
+
+// AFFICHER LE PANIER
+
+function afficherPanier() {
+
+    produitsPanier.innerHTML = "";
+
+    let total = 0;
+
+
+    if (panier.length === 0) {
+
+        produitsPanier.innerHTML =
+            "<p>Votre panier est vide.</p>";
+
+    }
+
+
+    panier.forEach(function(produit, index) {
+
+        const ligne = document.createElement("div");
+
+        ligne.innerHTML = `
+
+            <p>
+                <strong>${produit.nom}</strong>
+            </p>
+
+            <p>
+                ${produit.prix} € × ${produit.quantite}
+
+                <button onclick="diminuerQuantite(${index})">
+                    ➖
+                </button>
+
+                <button onclick="augmenterQuantite(${index})">
+                    ➕
+                </button>
+
+                <button onclick="supprimerProduit(${index})">
+                    🗑️
+                </button>
+            </p>
+
+        `;
+
+        produitsPanier.appendChild(ligne);
+
+
+        total = total + produit.prix * produit.quantite;
+
+    });
+
+
+    prixTotal.textContent = total;
+
+}
+
+
+// AUGMENTER LA QUANTITÉ
+
+function augmenterQuantite(index) {
+
+    panier[index].quantite++;
+
+    afficherPanier();
+
+}
+
+
+// DIMINUER LA QUANTITÉ
+
+function diminuerQuantite(index) {
+
+    panier[index].quantite--;
+
+    if (panier[index].quantite <= 0) {
+
+        panier.splice(index, 1);
+
+    }
+
+    afficherPanier();
+
+}
+
+
+// SUPPRIMER LE PRODUIT
+
+function supprimerProduit(index) {
+
+    panier.splice(index, 1);
+
+    afficherPanier();
+
+}
+
+
+const boutonCommander = document.querySelector("#commander");
+const formulaireCommande = document.querySelector("#formulaire-commande");
+
+boutonCommander.addEventListener("click", function() {
+
+    if (panier.length === 0) {
+        alert("Votre panier est vide !");
+        return;
+    }
+
+    formulaireCommande.style.display = "block";
+
+});
+
+
+document.querySelector("#form-commande").addEventListener("submit", function(event) {
+
+    const champCommande = document.createElement("input");
+
+    champCommande.type = "hidden";
+    champCommande.name = "commande";
+
+    let commande = "";
+
+    panier.forEach(function(produit) {
+
+        commande += produit.nom +
+        " x" + produit.quantite +
+        " = " +
+        (produit.prix * produit.quantite) +
+        " €\n";
+
+    });
+
+    commande += "\nTOTAL : " + prixTotal.textContent + " €";
+
+    champCommande.value = commande;
+
+    this.appendChild(champCommande);
+
+});
+
+
+
+const boutonFermer = document.querySelector("#fermer-formulaire");
+
+boutonFermer.addEventListener("click", function() {
+
+    formulaireCommande.style.display = "none";
+
+});
+
+
+
+
+</script>
+
+</body>
+</html>
